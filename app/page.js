@@ -32,6 +32,10 @@ export default function Home() {
         edad: p.edad,
         motivo_consulta: p.motivo_consulta || 'Importado desde Excel',
         sectores: p.sectores,
+        rango_edad: p.rango_edad,
+        nivel_lenguaje: p.nivel_lenguaje || 1,
+        nivel_atencion: p.nivel_atencion || 1,
+        nivel_emocion: p.nivel_emocion || 1,
       }));
 
       const { error } = await supabase
@@ -126,8 +130,8 @@ export default function Home() {
 
                   {uploadStatus.message && (
                     <div className={`mt-4 p-3 rounded-lg flex items-start gap-2 text-sm ${uploadStatus.type === 'success' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' :
-                        uploadStatus.type === 'error' ? 'bg-red-50 text-red-700 border border-red-100' :
-                          'bg-blue-50 text-blue-700 border border-blue-100'
+                      uploadStatus.type === 'error' ? 'bg-red-50 text-red-700 border border-red-100' :
+                        'bg-blue-50 text-blue-700 border border-blue-100'
                       }`}>
                       {uploadStatus.type === 'success' ? <Check size={16} className="shrink-0" /> : <AlertCircle size={16} className="shrink-0" />}
                       <span>{uploadStatus.message}</span>

@@ -3,7 +3,7 @@
 import React, { useCallback, useState } from 'react';
 import { Upload, FileType, CheckCircle2, AlertCircle } from 'lucide-react';
 import * as XLSX from 'xlsx';
-import { calculateStatus } from '@/lib/utils';
+import { calculateStatus, calculateAgeRange } from '@/lib/utils';
 
 export default function ExcelImporter({ onDataLoaded }) {
     const [isDragging, setIsDragging] = useState(false);
@@ -63,11 +63,13 @@ export default function ExcelImporter({ onDataLoaded }) {
 
                 // Semáforo Logic using utility
                 const status = calculateStatus(edad, countX);
+                const rangoEdad = calculateAgeRange(edad);
 
                 return {
                     id: rowIndex,
                     nombre,
                     edad,
+                    rango_edad: rangoEdad,
                     sectores,
                     status,
                     rawRow: row // Keep for debugging if needed
