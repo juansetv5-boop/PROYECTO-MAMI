@@ -1,0 +1,31 @@
+# NeuroSync Implementation Plan
+
+NeuroSync is a platform designed for a neuropsychologist to manage patient records, with a focus on an automated Excel import system that categorizes pediatric patients based on diagnostic data.
+
+## Proposed Changes
+
+### Project Setup
+- [NEW] Initialize Next.js 14+ with App Router.
+- [NEW] Install dependencies: `xlsx`, `lucide-react`, `@supabase/supabase-js`, `clsx`, `tailwind-merge`.
+
+### Supabase Integration
+- [NEW] [.env.local](file:///c:/Users/USUARIO/OneDrive/Documentos/Desarrollo Cursor/mi primer gran proyecto/.env.local): Store Supabase credentials.
+- [NEW] [lib/supabaseClient.js](file:///c:/Users/USUARIO/OneDrive/Documentos/Desarrollo Cursor/mi primer gran proyecto/lib/supabaseClient.js): Initialize the Supabase client.
+
+### Core Components
+- [NEW] [app/page.js](file:///c:/Users/USUARIO/OneDrive/Documentos/Desarrollo Cursor/mi primer gran proyecto/app/page.js): Main dashboard with a "Medical Clean" aesthetic and Drag & Drop zone.
+- [NEW] [components/ExcelImporter.js](file:///c:/Users/USUARIO/OneDrive/Documentos/Desarrollo Cursor/mi primer gran proyecto/components/ExcelImporter.js): Logic for reading and parsing Excel files using `xlsx`.
+- [NEW] [components/PatientTable.js](file:///c:/Users/USUARIO/OneDrive/Documentos/Desarrollo Cursor/mi primer gran proyecto/components/PatientTable.js): Pre-visualization table with the "Traffic Light" color coding.
+
+## Verification Plan
+
+### Automated Tests
+- None planned for this initial phase.
+
+### Manual Verification
+1. Upload a sample `.xlsx` file.
+2. Verify color coding:
+    - **Green**: 1 "X" diagnostic.
+    - **Blue**: 2+ "X"s (comorbidity).
+    - **Red**: Missing age or no "X".
+3. Verify successful data push to Supabase `pacientes` table.
